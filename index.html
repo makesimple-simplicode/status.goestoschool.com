@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Status layanan Goes To School</title>
+<meta name="description" content="Status terkini situs dan aplikasi Goes To School: ketersediaan 90 hari, waktu respons, dan riwayat gangguan.">
+<meta name="theme-color" content="#0F7B5F">
+<link rel="icon" href="data:image/svg+xml,%3Csvg class='mark' viewBox='0 0 32 32' width='30' height='30' aria-hidden='true'%3E%3Crect width='32' height='32' rx='8' fill='%230F7B5F'/%3E%3Cpath d='M22.4 9.6A9 9 0 1 0 25 16h-4' fill='none' stroke='%23fff' stroke-width='3.4'/%3E%3Cpath d='M14.5 13.5h5v5h-5z' fill='%23fff'/%3E%3C/svg%3E">
+<link rel="preload" href="fonts/geist.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="canonical" href="https://status.goestoschool.com/">
+<style>@font-face{font-family:Geist;src:url(fonts/geist.woff2) format("woff2");font-weight:100 900;font-display:swap}
+@font-face{font-family:"Geist Fallback";src:local(Arial);size-adjust:104.8%}
+:root{--brand:#0F7B5F;--brand-d:#0A5A45;--ink:#0B0F14;--mut:#5B6470;--line:#E6E8EB;--soft:#F6F7F8;--ok:#12A150;--warn:#D98A00;--down:#D92D20;--none:#E4E7EB}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;font:15px/1.55 Geist,"Geist Fallback",system-ui,sans-serif;color:var(--ink);background:#fff;-webkit-font-smoothing:antialiased;font-feature-settings:"ss01"}
+body:before{content:"";position:fixed;inset:0 0 auto;height:340px;z-index:-1;background:radial-gradient(60% 100% at 50% 0,color-mix(in srgb,var(--brand) 9%,transparent),transparent 70%),linear-gradient(var(--line) 1px,transparent 1px) 0 0/100% 44px;mask:linear-gradient(#000,transparent)}
+a{color:inherit}
+.wrap{max-width:780px;margin:0 auto;padding:0 20px}
+.ic{display:block;flex:none}
+.top{display:flex;align-items:center;gap:12px;height:72px}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;font-weight:650;letter-spacing:-.02em;font-size:16px}
+.mark{display:block;border-radius:8px}
+.chip{font-size:12.5px;font-weight:550;color:var(--brand-d);background:color-mix(in srgb,var(--brand) 9%,#fff);border:1px solid color-mix(in srgb,var(--brand) 18%,#fff);padding:3px 9px;border-radius:99px}
+.site{margin-left:auto;display:flex;align-items:center;gap:4px;font-size:14px;font-weight:550;color:var(--mut);text-decoration:none;padding:7px 10px;border-radius:8px}
+.site:hover{color:var(--ink);background:var(--soft)}
+main{padding:20px 20px 8px}
+.hero{display:flex;align-items:center;gap:18px;padding:24px;border:1px solid var(--line);border-radius:16px;background:#fff;box-shadow:0 1px 2px rgba(16,24,40,.04),0 12px 32px -16px rgba(16,24,40,.12);position:relative;overflow:hidden}
+.hero:after{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--c,var(--none))}
+.hero-ic{width:52px;height:52px;border-radius:14px;display:grid;place-items:center;flex:none;color:var(--c,var(--mut));background:color-mix(in srgb,var(--c,#98A2B3) 11%,#fff);position:relative}
+.hero-ic>span{display:none}
+.hero[data-st=ok]{--c:var(--ok)}.hero[data-st=warn]{--c:var(--warn)}.hero[data-st=down]{--c:var(--down)}
+.hero[data-st=ok] .s-ok,.hero[data-st=warn] .s-warn,.hero[data-st=down] .s-down,.hero[data-st=load] .s-load{display:block}
+.hero[data-st=ok] .hero-ic:after{content:"";position:absolute;inset:-1px;border-radius:15px;border:2px solid var(--ok);opacity:0;animation:ping 2.6s ease-out infinite}
+.s-load{width:22px;height:22px;border-radius:50%;border:2.5px solid var(--line);border-top-color:var(--mut);animation:spin .8s linear infinite}
+.hero-t{min-width:0;flex:1}
+h1{margin:0;font-size:22px;line-height:1.25;letter-spacing:-.025em;font-weight:650}
+.hero p{margin:4px 0 0;color:var(--mut);font-size:14px}
+.refresh{display:flex;align-items:center;gap:7px;border:1px solid var(--line);background:#fff;border-radius:10px;padding:8px 12px;font:inherit;font-size:13px;font-weight:550;color:var(--mut);cursor:pointer;white-space:nowrap;font-variant-numeric:tabular-nums}
+.refresh:hover{color:var(--ink);border-color:#D0D5DD}
+.refresh:focus-visible,.site:focus-visible,a:focus-visible{outline:2px solid var(--brand);outline-offset:2px}
+.refresh.spin .ic{animation:spin .7s linear infinite}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:14px 0 36px}
+.stats div{border:1px solid var(--line);border-radius:12px;padding:14px 16px;background:#fff}
+.stats span{display:block;font-size:12.5px;color:var(--mut);font-weight:500}
+.stats b{display:block;font-size:24px;letter-spacing:-.03em;font-weight:650;margin-top:2px;font-variant-numeric:tabular-nums}
+h2{font-size:13px;text-transform:uppercase;letter-spacing:.06em;color:var(--mut);font-weight:600;margin:0 0 12px}
+.svcs,.incs{list-style:none;margin:0;padding:0;border:1px solid var(--line);border-radius:14px;background:#fff;overflow:hidden}
+.svc{padding:18px 20px}
+.svc+.svc,.inc+.inc{border-top:1px solid var(--line)}
+.svc-h{display:flex;align-items:center;gap:12px}
+.tile{width:36px;height:36px;border-radius:10px;display:grid;place-items:center;color:var(--brand-d);background:color-mix(in srgb,var(--brand) 8%,#fff);border:1px solid color-mix(in srgb,var(--brand) 14%,#fff);flex:none}
+.svc-n{min-width:0;flex:1}
+.svc-n b{display:block;font-weight:600;font-size:15px;letter-spacing:-.01em}
+.svc-n span{display:block;font-size:13px;color:var(--mut);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pill{display:inline-flex;align-items:center;gap:7px;font-size:13px;font-weight:600;padding:5px 11px 5px 9px;border-radius:99px;background:var(--soft);color:var(--mut);white-space:nowrap}
+.pill i{width:8px;height:8px;border-radius:50%;background:currentColor;box-shadow:0 0 0 3px color-mix(in srgb,currentColor 18%,transparent)}
+.pill[data-st=up]{color:#0B7A3B;background:#ECFDF3}.pill[data-st=degraded]{color:#A15C00;background:#FFF6E5}.pill[data-st=down]{color:#B42318;background:#FEF3F2}
+.pill[data-st=up] i{animation:pulse 2s ease-in-out infinite}
+.bars{display:flex;gap:2px;height:34px;margin:16px 0 8px}
+.bars i{flex:1;border-radius:3px;background:var(--none);transform-origin:bottom;animation:grow .5s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(var(--d,0) * 6ms);position:relative}
+.bars i.b0{background:var(--ok)}.bars i.b1{background:#F5B83D}.bars i.b2{background:var(--down)}
+.bars i:hover{opacity:.75}
+.bars i:hover:after{content:attr(data-t);position:absolute;bottom:calc(100% + 8px);left:50%;transform:translateX(-50%);background:var(--ink);color:#fff;font-size:12px;font-weight:500;line-height:1.35;padding:6px 9px;border-radius:7px;white-space:pre;z-index:2;pointer-events:none}
+.svc-f{display:flex;justify-content:space-between;font-size:12px;color:#8A939E;font-variant-numeric:tabular-nums}
+.svc-f .up{color:var(--mut)}.svc-f b{color:var(--ink);font-weight:600}
+.legend{display:flex;flex-wrap:wrap;gap:16px;font-size:12.5px;color:var(--mut);margin:12px 2px 36px}
+.legend span{display:flex;align-items:center;gap:6px}.legend i{width:10px;height:10px;border-radius:3px}
+.l0{background:var(--ok)}.l1{background:#F5B83D}.l2{background:var(--down)}.lx{background:var(--none)}
+.inc{display:flex;gap:12px;padding:16px 20px}
+.inc .dot{width:10px;height:10px;border-radius:50%;margin-top:6px;flex:none;background:var(--down)}
+.inc.done .dot{background:var(--ok)}
+.inc b{display:block;font-weight:600;font-size:14.5px}
+.inc span{display:block;font-size:13px;color:var(--mut)}
+.inc a{margin-left:auto;font-size:13px;font-weight:550;color:var(--mut);white-space:nowrap}
+.empty{display:flex;align-items:center;gap:10px;padding:18px 20px;color:var(--mut);font-size:14px}
+.empty .ic{color:var(--ok)}
+.note{color:var(--mut);font-size:14px}
+.foot{padding:28px 20px 48px;font-size:13px;color:var(--mut)}
+.foot p{display:flex;align-items:center;gap:8px;margin:0 0 14px}
+.foot nav{display:flex;flex-wrap:wrap;gap:6px 20px;margin-bottom:18px}
+.foot nav a{display:flex;align-items:center;gap:6px;text-decoration:none;font-weight:550;color:var(--ink)}
+.foot nav a:hover{color:var(--brand-d);text-decoration:underline;text-underline-offset:3px}
+.copy{color:#8A939E}
+.d45{display:none}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes ping{0%{transform:scale(1);opacity:.5}80%,100%{transform:scale(1.35);opacity:0}}
+@keyframes pulse{50%{box-shadow:0 0 0 5px color-mix(in srgb,currentColor 8%,transparent)}}
+@keyframes grow{from{transform:scaleY(.2);opacity:0}}
+@media (max-width:640px){
+ .top{height:64px}.chip{display:none}
+ .hero{flex-wrap:wrap;padding:20px;gap:14px}.hero-ic{width:44px;height:44px}
+ h1{font-size:19px}.refresh{width:100%;justify-content:center}
+ .stats{gap:8px}.stats div{padding:12px}.stats b{font-size:19px}.stats span{font-size:11.5px}
+ .svc{padding:16px}.pill{font-size:12px;padding:4px 9px 4px 8px}
+ .bars{height:30px;gap:1.5px}.bars i:nth-child(-n+45){display:none}
+ .d90{display:none}.d45{display:inline}
+ .inc{padding:14px 16px}
+ .svc-f{flex-wrap:wrap;row-gap:2px}.svc-f .up{order:3;width:100%}
+}
+@media (prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important}}
+</style>
+</head>
+<body>
+<!-- Ikon: theSVG UI icons oleh GLINR Studios, CC BY 4.0, https://thesvg.org/ -->
+<header class="top wrap">
+  <a class="logo" href="https://goestoschool.com/"><svg class="mark" viewBox="0 0 32 32" width="30" height="30" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#0F7B5F"/><path d="M22.4 9.6A9 9 0 1 0 25 16h-4" fill="none" stroke="#fff" stroke-width="3.4"/><path d="M14.5 13.5h5v5h-5z" fill="#fff"/></svg><span>Goes To School</span></a>
+  <span class="chip">Status layanan</span>
+  <a class="site" href="https://goestoschool.com/">Ke situs <svg class="ic" viewBox="0 0 24 24" width="16" height="16" overflow="visible" aria-hidden="true" focusable="false"><defs><mask id="arrow-up-right-outline-c0" maskUnits="userSpaceOnUse" x="-2" y="-2" width="28" height="28"><rect x="-2" y="-2" width="28" height="28" fill="#fff"/><polygon points="6.62,15.53 3.83,18.31 5.38,20.47 6.62,19.24" fill="#000"/><polygon points="16.38,9.47 19.17,6.69 17.62,4.53 16.38,5.76" fill="#000"/></mask></defs><defs><mask id="arrow-up-right-outline-c1" maskUnits="userSpaceOnUse" x="-2" y="-2" width="28" height="28"><rect x="-2" y="-2" width="28" height="28" fill="#fff"/><polygon points="10.69,4.69 6.75,4.69 6.31,7.31 8.06,7.31" fill="#000"/><polygon points="16.69,13.31 16.69,17.25 19.31,17.69 19.31,15.94" fill="#000"/></mask></defs><g fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="butt" stroke-linejoin="miter"><path d="M6 18L17 7" mask="url(#arrow-up-right-outline-c0)"/><path d="M8.5 6L16.5 6L18 7.5L18 15.5" mask="url(#arrow-up-right-outline-c1)"/></g>
+</svg></a>
+</header>
+<main class="wrap">
+  <section class="hero" data-st="load" role="status" aria-live="polite">
+    <span class="hero-ic">
+      <span class="s-ok"><svg class="ic" viewBox="0 0 24 24" width="26" height="26" overflow="visible" aria-hidden="true" focusable="false"><defs><mask id="check-outline-c0" maskUnits="userSpaceOnUse" x="-2" y="-2" width="28" height="28"><rect x="-2" y="-2" width="28" height="28" fill="#fff"/><polygon points="7.47,13.12 4.69,10.33 2.53,11.88 3.76,13.12" fill="#000"/><polygon points="18.38,10.97 21.17,8.19 19.62,6.03 18.38,7.26" fill="#000"/></mask></defs><g fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="butt" stroke-linejoin="miter"><path d="M5 12.5L8.939 16.439L11.061 16.439L19 8.5" mask="url(#check-outline-c0)"/></g></svg></span><span class="s-warn"><svg class="ic" viewBox="0 0 24 24" width="26" height="26" overflow="visible" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="butt" stroke-linejoin="miter"><path d="M12.597 4.538L20.901 18.959L20.299 20L3.701 20L3.099 18.959L11.403 4.538L12.597 4.538Z"/><path d="M12 10L12 14.5"/><path d="M12 17.5L12 18"/></g></svg></span><span class="s-down"><svg class="ic" viewBox="0 0 24 24" width="26" height="26" overflow="visible" aria-hidden="true" focusable="false"><defs><mask id="x-outline-c0" maskUnits="userSpaceOnUse" x="-2" y="-2" width="28" height="28"><rect x="-2" y="-2" width="28" height="28" fill="#fff"/><polygon points="8.47,6.62 5.69,3.83 3.53,5.38 4.76,6.62" fill="#000"/><polygon points="15.53,17.38 18.31,20.17 20.47,18.62 19.24,17.38" fill="#000"/></mask></defs><defs><mask id="x-outline-c1" maskUnits="userSpaceOnUse" x="-2" y="-2" width="28" height="28"><rect x="-2" y="-2" width="28" height="28" fill="#fff"/><polygon points="17.38,8.47 20.17,5.69 18.62,3.53 17.38,4.76" fill="#000"/><polygon points="6.62,15.53 3.83,18.31 5.38,20.47 6.62,19.24" fill="#000"/></mask></defs><g fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="butt" stroke-linejoin="miter"><path d="M6 6L18 18" mask="url(#x-outline-c0)"/><path d="M18 6L6 18" mask="url(#x-outline-c1)"/></g></svg></span><span class="s-load"></span>
+    </span>
+    <div class="hero-t">
+      <h1 id="headline">Memeriksa layanan…</h1>
+      <p id="sub">Pemantauan otomatis tiap 5 menit, berjalan terpisah dari server aplikasi.</p>
+    </div>
+    <button class="refresh" type="button" id="refresh" aria-label="Muat ulang status"><svg class="ic" viewBox="0 0 24 24" width="16" height="16" overflow="visible" aria-hidden="true" focusable="false"><defs><mask id="refresh-cw-outline-c0" maskUnits="userSpaceOnUse" x="-2" y="-2" width="28" height="28"><rect x="-2" y="-2" width="28" height="28" fill="#fff"/><polygon points="20.8,14.19 20.82,10.25 18.2,9.81 18.19,11.56" fill="#000"/><polygon points="12.47,5.43 16.08,7 17.53,4.77 15.93,4.07" fill="#000"/></mask></defs><defs><mask id="refresh-cw-outline-c1" maskUnits="userSpaceOnUse" x="-2" y="-2" width="28" height="28"><rect x="-2" y="-2" width="28" height="28" fill="#fff"/><polygon points="16.81,3.69 16.81,-0.25 14.19,-0.69 14.19,1.06" fill="#000"/><polygon points="17.31,6.81 21.25,6.81 21.69,4.19 19.94,4.19" fill="#000"/></mask></defs><g fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="butt" stroke-linejoin="miter"><path d="M19.5 12C19.488 15.314 17.303 18.228 14.125 19.167C10.946 20.106 7.528 18.847 5.718 16.071C3.908 13.295 4.134 9.66 6.274 7.13C8.415 4.6 11.962 3.774 15 5.1" mask="url(#refresh-cw-outline-c0)"/><path d="M15.5 1.5L15.5 4.3L16.7 5.5L19.5 5.5" mask="url(#refresh-cw-outline-c1)"/></g>
+</svg><span id="stamp">–</span></button>
+  </section>
+
+  <section class="stats" aria-label="Ringkasan">
+    <div><span>Uptime 30 hari</span><b id="st-up">–</b></div>
+    <div><span>Rata-rata respons</span><b id="st-ms">–</b></div>
+    <div><span>Gangguan 90 hari</span><b id="st-inc">–</b></div>
+  </section>
+
+  <h2>Layanan</h2>
+  <ul class="svcs"><li class="svc" data-i="0">
+  <div class="svc-h"><span class="tile"><svg class="ic" viewBox="0 0 24 24" width="20" height="20" overflow="visible" aria-hidden="true" focusable="false"><defs><mask id="globe-outline-c2" maskUnits="userSpaceOnUse" x="-2" y="-2" width="28" height="28"><rect x="-2" y="-2" width="28" height="28" fill="#fff"/><polygon points="4.69,10.69 0.75,10.69 0.31,13.31 2.06,13.31" fill="#000"/><polygon points="19.31,13.31 23.25,13.31 23.69,10.69 21.94,10.69" fill="#000"/></mask></defs><g fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="butt" stroke-linejoin="miter"><path d="M21.5 12C21.5 17.247 17.247 21.5 12 21.5C6.753 21.5 2.5 17.247 2.5 12C2.5 6.753 6.753 2.5 12 2.5C17.247 2.5 21.5 6.753 21.5 12Z"/><path d="M16 12C16 17.247 14.209 21.5 12 21.5C9.791 21.5 8 17.247 8 12C8 6.753 9.791 2.5 12 2.5C14.209 2.5 16 6.753 16 12Z"/><path d="M2.5 12L21.5 12" mask="url(#globe-outline-c2)"/></g>
+</svg></span><div class="svc-n"><b>Situs web</b><span>goestoschool.com</span></div>
+  <span class="pill" data-st="load"><i></i><span>Memuat…</span></span></div>
+  <div class="bars" role="img" aria-label="Ketersediaan 90 hari terakhir"></div>
+  <div class="svc-f"><span><span class="d90">90</span><span class="d45">45</span> hari lalu</span><span class="up"><b>–</b> uptime 30 hari · <b class="ms">–</b> respons</span><span>Hari ini</span></div>
+</li><li class="svc" data-i="1">
+  <div class="svc-h"><span class="tile"><svg class="ic" viewBox="0 0 24 24" width="20" height="20" overflow="visible" aria-hidden="true" focusable="false"><defs><mask id="layout-dashboard-outline-c1" maskUnits="userSpaceOnUse" x="-2" y="-2" width="28" height="28"><rect x="-2" y="-2" width="28" height="28" fill="#fff"/><polygon points="5.19,7.69 1.25,7.69 0.81,10.31 2.56,10.31" fill="#000"/><polygon points="18.81,10.31 22.75,10.31 23.19,7.69 21.44,7.69" fill="#000"/></mask></defs><defs><mask id="layout-dashboard-outline-c2" maskUnits="userSpaceOnUse" x="-2" y="-2" width="28" height="28"><rect x="-2" y="-2" width="28" height="28" fill="#fff"/><polygon points="6.95,14.49 4.36,17.45 6.05,19.51 7.2,18.19" fill="#000"/><polygon points="16.41,14.81 19.68,12.62 18.59,10.19 17.14,11.17" fill="#000"/></mask></defs><g fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="butt" stroke-linejoin="miter"><path d="M4.5 4L19.5 4L21 5.5L21 18.5L19.5 20L4.5 20L3 18.5L3 5.5L4.5 4Z"/><path d="M3 9L21 9" mask="url(#layout-dashboard-outline-c1)"/><path d="M6.5 17L9.132 13.992L11.012 13.844L12.226 14.855L13.839 14.941L17.5 12.5" mask="url(#layout-dashboard-outline-c2)"/></g>
+</svg></span><div class="svc-n"><b>Aplikasi</b><span>app.goestoschool.com</span></div>
+  <span class="pill" data-st="load"><i></i><span>Memuat…</span></span></div>
+  <div class="bars" role="img" aria-label="Ketersediaan 90 hari terakhir"></div>
+  <div class="svc-f"><span><span class="d90">90</span><span class="d45">45</span> hari lalu</span><span class="up"><b>–</b> uptime 30 hari · <b class="ms">–</b> respons</span><span>Hari ini</span></div>
+</li><li class="svc" data-i="2">
+  <div class="svc-h"><span class="tile"><svg class="ic" viewBox="0 0 24 24" width="20" height="20" overflow="visible" aria-hidden="true" focusable="false"><defs><mask id="lock-outline-c1" maskUnits="userSpaceOnUse" x="-2" y="-2" width="28" height="28"><rect x="-2" y="-2" width="28" height="28" fill="#fff"/><polygon points="6.69,8.81 6.69,12.75 9.31,13.19 9.31,11.44" fill="#000"/><polygon points="14.69,8.81 14.69,12.75 17.31,13.19 17.31,11.44" fill="#000"/></mask></defs><g fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="butt" stroke-linejoin="miter"><path d="M6.5 11L17.5 11L19 12.5L19 19.5L17.5 21L6.5 21L5 19.5L5 12.5L6.5 11Z"/><path d="M8 11L8 8C8 5.791 9.791 4 12 4C14.209 4 16 5.791 16 8L16 11" mask="url(#lock-outline-c1)"/><path d="M12 15L12 17"/></g></svg></span><div class="svc-n"><b>Halaman masuk</b><span>app.goestoschool.com/masuk</span></div>
+  <span class="pill" data-st="load"><i></i><span>Memuat…</span></span></div>
+  <div class="bars" role="img" aria-label="Ketersediaan 90 hari terakhir"></div>
+  <div class="svc-f"><span><span class="d90">90</span><span class="d45">45</span> hari lalu</span><span class="up"><b>–</b> uptime 30 hari · <b class="ms">–</b> respons</span><span>Hari ini</span></div>
+</li></ul>
+  <div class="legend"><span><i class="l0"></i>Normal</span><span><i class="l1"></i>Gangguan singkat</span><span><i class="l2"></i>Gangguan</span><span><i class="lx"></i>Belum dipantau</span></div>
+
+  <h2>Riwayat gangguan</h2>
+  <ul class="incs" id="incs"><li class="empty"><svg class="ic" viewBox="0 0 24 24" width="18" height="18" overflow="visible" aria-hidden="true" focusable="false"><defs><mask id="clock-outline-c1" maskUnits="userSpaceOnUse" x="-2" y="-2" width="28" height="28"><rect x="-2" y="-2" width="28" height="28" fill="#fff"/><polygon points="13.31,9.19 13.31,5.25 10.69,4.81 10.69,6.56" fill="#000"/><polygon points="12.95,14.05 16.37,16.01 18.05,13.95 16.53,13.08" fill="#000"/></mask></defs><g fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="butt" stroke-linejoin="miter"><path d="M21 12C21 16.971 16.971 21 12 21C7.029 21 3 16.971 3 12C3 7.029 7.029 3 12 3C16.971 3 21 7.029 21 12Z"/><path d="M12 7L12 11.391L12.529 12.302L15.5 14" mask="url(#clock-outline-c1)"/></g>
+</svg><span>Memuat riwayat…</span></li></ul>
+  <noscript><p class="note">Aktifkan JavaScript untuk melihat status terkini. Untuk bantuan, hubungi halo@goestoschool.com.</p></noscript>
+</main>
+<footer class="wrap foot">
+  <p><svg class="ic" viewBox="0 0 24 24" width="16" height="16" overflow="visible" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="butt" stroke-linejoin="miter"><path d="M12.557 3.223L18.557 5.623L19.5 7.016L19.5 11.457L19.152 12.417L13.019 19.777L10.981 19.777L4.848 12.417L4.5 11.457L4.5 7.016L5.443 5.623L11.443 3.223L12.557 3.223Z"/></g>
+</svg>Halaman ini di-hosting terpisah dari aplikasi, jadi tetap bisa dibuka saat aplikasi bermasalah.</p>
+  <nav>
+    <a href="https://status.goestocampus.com/">Status Goes To Campus</a>
+    <a href="mailto:halo@goestoschool.com"><svg class="ic" viewBox="0 0 24 24" width="15" height="15" overflow="visible" aria-hidden="true" focusable="false"><defs><mask id="mail-outline-c1" maskUnits="userSpaceOnUse" x="-2" y="-2" width="28" height="28"><rect x="-2" y="-2" width="28" height="28" fill="#fff"/><polygon points="6.02,6.38 2.98,3.87 0.98,5.62 2.33,6.74" fill="#000"/><polygon points="19.65,8.4 22.69,5.9 21.35,3.6 20,4.71" fill="#000"/></mask></defs><g fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="butt" stroke-linejoin="miter"><path d="M4.5 5L19.5 5L21 6.5L21 17.5L19.5 19L4.5 19L3 17.5L3 6.5L4.5 5Z"/><path d="M3.5 6L11.046 12.215L12.954 12.215L20.5 6" mask="url(#mail-outline-c1)"/></g>
+</svg>halo@goestoschool.com</a>
+  </nav>
+  <p class="copy">© 2026 Simplicode Company</p>
+</footer>
+<template id="okic"><svg class="ic" viewBox="0 0 24 24" width="18" height="18" overflow="visible" aria-hidden="true" focusable="false"><defs><mask id="check-outline-c0" maskUnits="userSpaceOnUse" x="-2" y="-2" width="28" height="28"><rect x="-2" y="-2" width="28" height="28" fill="#fff"/><polygon points="7.47,13.12 4.69,10.33 2.53,11.88 3.76,13.12" fill="#000"/><polygon points="18.38,10.97 21.17,8.19 19.62,6.03 18.38,7.26" fill="#000"/></mask></defs><g fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="butt" stroke-linejoin="miter"><path d="M5 12.5L8.939 16.439L11.061 16.439L19 8.5" mask="url(#check-outline-c0)"/></g></svg></template>
+<script>window.CFG={"repo": "makesimple-simplicode/goestoschool-status", "start": "2026-12-18", "svcs": [{"label": "Situs web", "desc": "goestoschool.com"}, {"label": "Aplikasi", "desc": "app.goestoschool.com"}, {"label": "Halaman masuk", "desc": "app.goestoschool.com/masuk"}]};</script>
+<script>(function(){
+var C=window.CFG,$=function(s){return document.querySelector(s)},
+TZ={timeZone:'Asia/Jakarta'},
+fmtD=new Intl.DateTimeFormat('id-ID',Object.assign({day:'numeric',month:'short',year:'numeric'},TZ)),
+fmtT=new Intl.DateTimeFormat('id-ID',Object.assign({hour:'2-digit',minute:'2-digit'},TZ)),
+key=function(d){return new Intl.DateTimeFormat('en-CA',TZ).format(d)},
+LBL={up:'Normal',degraded:'Lambat',down:'Gangguan'};
+function pct(s){return parseFloat(String(s).replace('%',''))||0}
+function fmtPct(v){return (v>=99.995?'100':v.toFixed(2).replace('.',','))+'%'}
+function bars(el,mins){
+  var h='',now=Date.now();
+  for(var i=89;i>=0;i--){
+    var d=new Date(now-i*864e5),k=key(d),m=mins[k]||0,c,t;
+    if(k<C.start){c='';t='Belum dipantau'}
+    else if(!m){c='b0';t='Tanpa gangguan'}
+    else{c=m<30?'b1':'b2';t='Gangguan '+m+' menit'}
+    h+='<i class="'+c+'" style="--d:'+(89-i)+'" data-t="'+fmtD.format(d)+'\n'+t+'"></i>';
+  }
+  el.innerHTML=h;
+}
+function hero(st,h,p){var e=$('.hero');e.dataset.st=st;$('#headline').textContent=h;$('#sub').textContent=p}
+function incidents(sum){
+  var ul=$('#incs'),since=Date.now()-90*864e5;
+  return fetch('https://api.github.com/repos/'+C.repo+'/issues?state=all&labels=status&per_page=30').then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(list){
+    list=list.filter(function(x){return !x.pull_request&&Date.parse(x.created_at)>since});
+    $('#st-inc').textContent=list.length;
+    if(!list.length){ul.innerHTML='<li class="empty">'+$('#okic').innerHTML+'<span>Tidak ada gangguan dalam 90 hari terakhir.</span></li>';return}
+    ul.innerHTML=list.map(function(x){
+      var nm=x.title.replace(/^\W+\s*/,'').replace(/ (is down|has degraded performance).*$/,''),idx=sum.findIndex(function(s){return s.name===nm}),
+      lab=idx>=0?C.svcs[idx].label:nm,slow=/degraded/.test(x.title),a=new Date(x.created_at),
+      txt=(slow?'Melambat: ':'Gangguan: ')+lab,det;
+      if(x.state==='closed'&&x.closed_at){var b=new Date(x.closed_at),mn=Math.max(1,Math.round((b-a)/6e4));det=fmtD.format(a)+', '+fmtT.format(a)+'–'+fmtT.format(b)+' WIB · '+mn+' menit · selesai'}
+      else det='Sejak '+fmtD.format(a)+', '+fmtT.format(a)+' WIB · sedang ditangani';
+      return '<li class="inc'+(x.state==='closed'?' done':'')+'"><span class="dot"></span><div><b>'+txt.replace(/</g,'&lt;')+'</b><span>'+det+'</span></div></li>';
+    }).join('');
+  }).catch(function(){
+    $('#st-inc').textContent='–';
+    ul.innerHTML='<li class="empty"><span>Riwayat gangguan belum bisa dimuat. Coba lagi beberapa saat.</span></li>';
+  });
+}
+function load(){
+  var btn=$('#refresh');btn.classList.add('spin');
+  fetch('https://raw.githubusercontent.com/'+C.repo+'/master/history/summary.json?t='+Math.floor(Date.now()/6e4)).then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(sum){
+    var down=[],slow=[],up=0,ms=0;
+    document.querySelectorAll('.svc').forEach(function(li,i){
+      var s=sum[i];if(!s)return;
+      var p=li.querySelector('.pill');p.dataset.st=s.status;p.lastElementChild.textContent=LBL[s.status]||s.status;
+      bars(li.querySelector('.bars'),s.dailyMinutesDown||{});
+      li.querySelector('.up b').textContent=fmtPct(pct(s.uptimeMonth));
+      li.querySelector('.ms').textContent=(s.timeDay||s.time)+' ms';
+      up+=pct(s.uptimeMonth);ms+=(s.timeDay||s.time);
+      if(s.status==='down')down.push(C.svcs[i].label);else if(s.status==='degraded')slow.push(C.svcs[i].label);
+    });
+    var n=Math.min(sum.length,C.svcs.length);
+    $('#st-up').textContent=fmtPct(up/n);$('#st-ms').textContent=Math.round(ms/n)+' ms';
+    if(down.length)hero('down',down.length===1?'Gangguan pada '+down[0]:'Gangguan pada '+down.length+' layanan','Tim kami sudah menerima peringatan otomatis dan sedang menangani. Data Anda tetap aman.');
+    else if(slow.length)hero('warn','Sebagian layanan melambat',slow.join(', ')+' merespons lebih lambat dari biasanya. Layanan tetap bisa dipakai.');
+    else hero('ok','Semua layanan berjalan normal','Pemantauan otomatis tiap 5 menit, berjalan terpisah dari server aplikasi.');
+    $('#stamp').textContent='Dimuat '+fmtT.format(new Date())+' WIB';
+    return incidents(sum);
+  }).catch(function(){
+    hero('warn','Status belum bisa dimuat','Periksa koneksi internet Anda, lalu coba lagi.');
+  }).then(function(){btn.classList.remove('spin')});
+}
+$('#refresh').addEventListener('click',load);
+load();setInterval(load,6e4);
+})();
+</script>
+</body>
+</html>
