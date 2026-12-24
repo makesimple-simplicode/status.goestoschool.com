@@ -1,0 +1,21 @@
+{
+  "specVersion": "0.9",
+  "host": {
+    "displayName": "Goes To School",
+    "identifier": "https://goestoschool.com"
+  },
+  "entries": [
+    {
+      "identifier": "urn:air:goestoschool.com:info-produk:skill",
+      "type": "application/agent-skills+md",
+      "displayName": "Informasi produk Goes To School",
+      "description": "Cara membaca fitur, harga, dan panduan Goes To School, serta cara mendaftar pilot.",
+      "url": "https://goestoschool.com/.well-known/agent-skills/info-produk/SKILL.md",
+      "representativeQueries": [
+        "Apa itu Goes To School?",
+        "Berapa harga Goes To School?",
+        "Cara mendaftar pilot Goes To School"
+      ]
+    }
+  ]
+}
